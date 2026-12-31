@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import "./themes/presets.css";
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-serif: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-editor: var(--font-sans);
+  --editor-font-size: 15px;
+  --editor-max-width: 740px;
+  --editor-line-height: 1.75;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-sidebar: var(--bg-sidebar);
+  --color-hover: var(--bg-hover);
+  --color-subtle: var(--border-subtle);
+  --color-fg: var(--fg-primary);
+  --color-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "onum" 0, "zero" 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Clean Print / PDF Export Layout (`文件 -> 打印 / 导出 PDF`) */
+@media print {
+  html,
+  body,
+  #app {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .cm-editor,
+  .cm-scroller {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .cm-content {
+    max-width: 100% !important;
+  }
+}

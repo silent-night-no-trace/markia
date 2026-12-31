@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Markia Built-in Theme Presets (Typora-inspired, zero runtime overhead)
+   Driven by `:root[data-theme-preset="..."][data-scheme="light" | "dark"]`
+   ========================================================================== */
+
+/* 1. GitHub (Default Modern Clean Engineering) */
+:root,
+:root[data-theme-preset="github"][data-scheme="light"] {
+  --bg-canvas: #ffffff;
+  --bg-sidebar: #f6f8fa;
+  --bg-hover: #eaeef2;
+  --border-subtle: #d8dee4;
+  --fg-primary: #1f2328;
+  --fg-muted: #656d76;
+  --accent: #0969da;
+  --code-bg: #f6f8fa;
+  --code-header-bg: #eef1f5;
+  --code-border: #d8dee4;
+  --quote-bg: rgba(9, 105, 218, 0.05);
+  --mark-bg: rgba(250, 204, 21, 0.36);
+  --syn-keyword: #cf222e;
+  --syn-string: #0a3069;
+  --syn-number: #0550ae;
+  --syn-fn: #8250df;
+  --syn-type: #953800;
+  --syn-tag: #116329;
+  --syn-attr: #0550ae;
+  --syn-meta: #8250df;
+  --syn-operator: #57606a;
+  --font-preset-body: var(--font-sans);
+}
+
+:root[data-theme-preset="github"][data-scheme="dark"] {
+  --bg-canvas: #0d1117;
+  --bg-sidebar: #161b22;
+  --bg-hover: #21262d;
+  --border-subtle: #30363d;
+  --fg-primary: #e6edf3;
+  --fg-muted: #8b949e;
+  --accent: #58a6ff;
+  --code-bg: #161b22;
+  --code-header-bg: #1f242d;
+  --code-border: #30363d;
+  --quote-bg: rgba(88, 166, 255, 0.08);
+  --mark-bg: rgba(250, 204, 21, 0.26);
+  --syn-keyword: #ff7b72;
+  --syn-string: #a5d6ff;
+  --syn-number: #79c0ff;
+  --syn-fn: #d2a8ff;
+  --syn-type: #ffa657;
+  --syn-tag: #7ee787;
+  --syn-attr: #79c0ff;
+  --syn-meta: #d2a8ff;
+  --syn-operator: #8b949e;
+  --font-preset-body: var(--font-sans);
+}
+
+/* 2. Newsprint (Warm Parchment & Editorial Serif — Typora Classic) */
+:root[data-theme-preset="newsprint"][data-scheme="light"] {
+  --bg-canvas: #f3f2ee;
+  --bg-sidebar: #eae8e1;
+  --bg-hover: #dfdcd2;
+  --border-subtle: #d5d1c5;
+  --fg-primary: #1f1916;
+  --fg-muted: #6e675f;
+  --accent: #9b3b25;
+  --code-bg: #ebe9e2;
+  --code-header-bg: #e2dfd5;
+  --code-border: #d1cdc0;
+  --quote-bg: rgba(155, 59, 37, 0.06);
+  --mark-bg: rgba(234, 179, 8, 0.34);
+  --syn-keyword: #8f2d1e;
+  --syn-string: #2c5e3b;
+  --syn-number: #9a5b13;
+  --syn-fn: #1f4e78;
+  --syn-type: #6b3fa0;
+  --syn-tag: #8f2d1e;
+  --syn-attr: #1f4e78;
+  --syn-meta: #6b3fa0;
+  --syn-operator: #5f5850;
+  --font-preset-body: var(--font-sans);
+}
+
+:root[data-theme-preset="newsprint"][data-scheme="dark"] {
+  --bg-canvas: #1f1d1a;
+  --bg-sidebar: #272420;
+  --bg-hover: #322e29;
+  --border-subtle: #3d3832;
+  --fg-primary: #ebe6dc;
+  --fg-muted: #a39c8f;
+  --accent: #e07a5f;
+  --code-bg: #26231f;
+  --code-header-bg: #2f2b26;
+  --code-border: #3e3933;
+  --quote-bg: rgba(224, 122, 95, 0.09);
+  --mark-bg: rgba(234, 179, 8, 0.25);
+  --syn-keyword: #f28482;
+  --syn-string: #84a59d;
+  --syn-number: #f6bd60;
+  --syn-fn: #7ea8be;
+  --syn-type: #c39bd3;
+  --syn-tag: #f28482;
+  --syn-attr: #7ea8be;
+  --syn-meta: #c39bd3;
+  --syn-operator: #a39c8f;
+  --font-preset-body: var(--font-sans);
+}
+
+/* 3. Night / One Dark (Low-Glare Coding Dark Theme) */
+:root[data-theme-preset="night"][data-scheme="light"],
+:root[data-theme-preset="night"][data-scheme="dark"] {
+  --bg-canvas: #23272e;
+  --bg-sidebar: #1e2227;
+  --bg-hover: #2c313a;
+  --border-subtle: #353b45;
+  --fg-primary: #abb2bf;
+  --fg-muted: #7f848e;
+  --accent: #61afef;
+  --code-bg: #1e2227;
+  --code-header-bg: #282c34;
+  --code-border: #353b45;
+  --quote-bg: rgba(97, 175, 239, 0.08);
+  --mark-bg: rgba(229, 192, 123, 0.28);
+  --syn-keyword: #c678dd;
+  --syn-string: #98c379;
+  --syn-number: #d19a66;
+  --syn-fn: #61afef;
+  --syn-type: #e5c07b;
+  --syn-tag: #e06c75;
+  --syn-attr: #d19a66;
+  --syn-meta: #56b6c2;
+  --syn-operator: #56b6c2;
+  --font-preset-body: var(--font-sans);
+}
+
+/* 4. Pixyll (Minimalist Academic & Spacious Editorial) */
+:root[data-theme-preset="pixyll"][data-scheme="light"] {
+  --bg-canvas: #fcfcfc;
+  --bg-sidebar: #f4f4f6;
+  --bg-hover: #e8e8ec;
+  --border-subtle: #e2e2e7;
+  --fg-primary: #222226;
+  --fg-muted: #73737d;
+  --accent: #0074d9;
+  --code-bg: #f4f5f7;
+  --code-header-bg: #eceef2;
+  --code-border: #e0e2e8;
+  --quote-bg: rgba(0, 116, 217, 0.05);
+  --mark-bg: rgba(255, 220, 0, 0.35);
+  --syn-keyword: #7928a1;
+  --syn-string: #18794e;
+  --syn-number: #aa5500;
+  --syn-fn: #0066cc;
+  --syn-type: #007a7a;
+  --syn-tag: #c41d7f;
+  --syn-attr: #0066cc;
+  --syn-meta: #7928a1;
+  --syn-operator: #55555e;
+  --font-preset-body: var(--font-sans);
+}
+
+:root[data-theme-preset="pixyll"][data-scheme="dark"] {
+  --bg-canvas: #16171a;
+  --bg-sidebar: #1d1e22;
+  --bg-hover: #282a30;
+  --border-subtle: #2f323a;
+  --fg-primary: #ececf1;
+  --fg-muted: #9898a6;
+  --accent: #4da3ff;
+  --code-bg: #1e2026;
+  --code-header-bg: #252830;
+  --code-border: #313540;
+  --quote-bg: rgba(77, 163, 255, 0.08);
+  --mark-bg: rgba(250, 204, 21, 0.24);
+  --syn-keyword: #c792ea;
+  --syn-string: #82cfa0;
+  --syn-number: #f78c6c;
+  --syn-fn: #82aaff;
+  --syn-type: #89ddff;
+  --syn-tag: #f07178;
+  --syn-attr: #ffcb6b;
+  --syn-meta: #c792ea;
+  --syn-operator: #89ddff;
+  --font-preset-body: var(--font-sans);
+}
+
+/* 5. Nord (Arctic Cool Eye-Care Palette) */
+:root[data-theme-preset="nord"][data-scheme="light"] {
+  --bg-canvas: #eceff4;
+  --bg-sidebar: #e5e9f0;
+  --bg-hover: #d8dee9;
+  --border-subtle: #cdd4e0;
+  --fg-primary: #2e3440;
+  --fg-muted: #4c566a;
+  --accent: #5e81ac;
+  --code-bg: #e5e9f0;
+  --code-header-bg: #dce1eb;
+  --code-border: #cdd4e0;
+  --quote-bg: rgba(94, 129, 172, 0.09);
+  --mark-bg: rgba(235, 203, 139, 0.5);
+  --syn-keyword: #815ba4;
+  --syn-string: #4f7b44;
+  --syn-number: #b4654a;
+  --syn-fn: #3b6ea8;
+  --syn-type: #3a7d7c;
+  --syn-tag: #a54242;
+  --syn-attr: #3b6ea8;
+  --syn-meta: #815ba4;
+  --syn-operator: #4c566a;
+  --font-preset-body: var(--font-sans);
+}
+
+:root[data-theme-preset="nord"][data-scheme="dark"] {
+  --bg-canvas: #2e3440;
+  --bg-sidebar: #272c36;
+  --bg-hover: #3b4252;
+  --border-subtle: #434c5e;
+  --fg-primary: #eceff4;
+  --fg-muted: #9aa5b8;
+  --accent: #88c0d0;
+  --code-bg: #272c36;
+  --code-header-bg: #323846;
+  --code-border: #434c5e;
+  --quote-bg: rgba(136, 192, 208, 0.09);
+  --mark-bg: rgba(235, 203, 139, 0.28);
+  --syn-keyword: #b48ead;
+  --syn-string: #a3be8c;
+  --syn-number: #d08770;
+  --syn-fn: #88c0d0;
+  --syn-type: #8fbcbb;
+  --syn-tag: #bf616a;
+  --syn-attr: #81a1c1;
+  --syn-meta: #ebcb8b;
+  --syn-operator: #81a1c1;
+  --font-preset-body: var(--font-sans);
+}
+
+/* 6. Solarized (Classic Warm Light & Deep Cyan Dark) */
+:root[data-theme-preset="solarized"][data-scheme="light"] {
+  --bg-canvas: #fdf6e3;
+  --bg-sidebar: #eee8d5;
+  --bg-hover: #e4decb;
+  --border-subtle: #dcd5c0;
+  --fg-primary: #073642;
+  --fg-muted: #657b83;
+  --accent: #268bd2;
+  --code-bg: #eee8d5;
+  --code-header-bg: #e6dfc9;
+  --code-border: #dad2bc;
+  --quote-bg: rgba(38, 139, 210, 0.08);
+  --mark-bg: rgba(181, 137, 0, 0.25);
+  --syn-keyword: #859900;
+  --syn-string: #2aa198;
+  --syn-number: #d33682;
+  --syn-fn: #268bd2;
+  --syn-type: #b58900;
+  --syn-tag: #cb4b16;
+  --syn-attr: #268bd2;
+  --syn-meta: #6c71c4;
+  --syn-operator: #586e75;
+  --font-preset-body: var(--font-sans);
+}
+
+:root[data-theme-preset="solarized"][data-scheme="dark"] {
+  --bg-canvas: #002b36;
+  --bg-sidebar: #073642;
+  --bg-hover: #0d4250;
+  --border-subtle: #144d5c;
+  --fg-primary: #eee8d5;
+  --fg-muted: #839496;
+  --accent: #2aa198;
+  --code-bg: #073642;
+  --code-header-bg: #0b3f4d;
+  --code-border: #154e5d;
+  --quote-bg: rgba(42, 161, 152, 0.1);
+  --mark-bg: rgba(181, 137, 0, 0.3);
+  --syn-keyword: #859900;
+  --syn-string: #2aa198;
+  --syn-number: #d33682;
+  --syn-fn: #268bd2;
+  --syn-type: #b58900;
+  --syn-tag: #cb4b16;
+  --syn-attr: #93a1a1;
+  --syn-meta: #6c71c4;
+  --syn-operator: #93a1a1;
+  --font-preset-body: var(--font-sans);
+}
