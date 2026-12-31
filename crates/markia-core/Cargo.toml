@@ -1,0 +1,25 @@
+[package]
+name = "markia-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+fs-watcher = ["dep:notify", "dep:notify-debouncer-mini"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+sha2.workspace = true
+hex.workspace = true
+rusqlite.workspace = true
+pulldown-cmark.workspace = true
+regex.workspace = true
+walkdir.workspace = true
+icu_normalizer.workspace = true
+notify = { workspace = true, optional = true }
+notify-debouncer-mini = { workspace = true, optional = true }
