@@ -1,0 +1,12 @@
+{
+  "name": "markia-monorepo",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @markia/desktop tauri dev",
+    "dev:web": "pnpm --filter @markia/desktop dev",
+    "build": "pnpm --filter @markia/desktop tauri build",
+    "check": "pnpm --filter @markia/desktop check",
+    "test:editor": "pnpm --filter @markia/editor test",
+    "test:rust": "cargo test --workspace"
+  }
+}

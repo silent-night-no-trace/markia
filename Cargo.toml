@@ -1,0 +1,48 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/markia-core",
+    "crates/markia-sync",
+    "crates/markia-ai",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+uuid = { version = "1.11", features = ["v4", "v7", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+rand = "0.8"
+rusqlite = { version = "0.32", features = ["bundled", "modern_sqlite"] }
+pulldown-cmark = "0.12"
+regex = "1.11"
+walkdir = "2.5"
+icu_normalizer = "2.4"
+notify = "7.0"
+notify-debouncer-mini = "0.5"
+async-trait = "0.1"
+tokio = { version = "1.42", features = ["rt-multi-thread", "macros", "sync", "time"] }
+tokio-util = "0.7"
+percent-encoding = "2.3"
+zeroize = "1.8"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
+diffy = "0.4"
+chacha20poly1305 = "0.10"
+argon2 = "0.5"
+zstd = "0.13"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
