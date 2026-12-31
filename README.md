@@ -18,7 +18,7 @@
 
 ## 为什么做 Markia？
 
-现代 Markdown 笔记工具常常在**“臃肿重型（百兆级 Electron）”**与**“功能单薄（缺乏检索/同步/图谱）”**之间两难。  
+现代 Markdown 笔记工具常常在「**臃肿重型**（百兆级 Electron）」与「**功能单薄**（缺乏检索/同步/图谱）」之间两难。  
 **Markia** 基于 **Tauri v2 + Rust + Svelte 5 + Tailwind CSS v4 + CodeMirror 6** 构建，力求同时做到：
 
 * **数据永远属于你（Local-First）**：直接打开本地任意纯文本 `.md` 文件夹，不侵入、不改写目录结构；SQLite WAL 索引缓存与加密凭据完全隔离在系统应用目录，零供应商锁定。
