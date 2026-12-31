@@ -2,7 +2,9 @@
 name = "markia-sync"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+license-file.workspace = true
+repository.workspace = true
+description = "Pure-Rust multi-cloud BYOS sync (WebDAV, S3/R2 SigV4, GitHub API) with XChaCha20-Poly1305 E2EE and 3-way merge."
 
 [dependencies]
 markia-core = { path = "../markia-core", default-features = false }

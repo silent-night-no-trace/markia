@@ -2,7 +2,9 @@
 name = "markia-core"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+license-file.workspace = true
+repository.workspace = true
+description = "Pure-Rust local-first Markdown vault engine, SQLite FTS5 2-gram + Int8 hybrid vector search, and knowledge graph."
 
 [features]
 default = []

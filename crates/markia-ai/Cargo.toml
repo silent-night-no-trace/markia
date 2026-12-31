@@ -2,7 +2,9 @@
 name = "markia-ai"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+license-file.workspace = true
+repository.workspace = true
+description = "Pure-Rust BYOK AI client (OpenAI-compatible & Ollama) for embeddings, semantic indexing, and tag organization."
 
 [dependencies]
 markia-core = { path = "../markia-core", default-features = false }

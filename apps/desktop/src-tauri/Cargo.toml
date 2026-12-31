@@ -2,7 +2,9 @@
 name = "markia-desktop"
 version.workspace = true
 edition.workspace = true
-license.workspace = true
+license-file.workspace = true
+repository.workspace = true
+description = "Markia desktop application powered by Tauri v2, Rust, Svelte 5, and CodeMirror 6."
 
 [lib]
 name = "markia_desktop_lib"

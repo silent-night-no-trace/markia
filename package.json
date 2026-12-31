@@ -1,6 +1,28 @@
 {
   "name": "markia-monorepo",
+  "version": "0.1.0",
   "private": true,
+  "description": "Markia — Lightweight, local-first pure Markdown desktop notes & personal knowledge workspace.",
+  "author": "Leon <131155210@qq.com>",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/silent-night-no-trace/markia#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/silent-night-no-trace/markia.git"
+  },
+  "bugs": {
+    "url": "https://github.com/silent-night-no-trace/markia/issues"
+  },
+  "keywords": [
+    "markdown",
+    "notes",
+    "local-first",
+    "tauri",
+    "svelte",
+    "codemirror",
+    "knowledge-graph",
+    "e2ee"
+  ],
   "scripts": {
     "dev": "pnpm --filter @markia/desktop tauri dev",
     "dev:web": "pnpm --filter @markia/desktop dev",

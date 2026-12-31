@@ -2,6 +2,8 @@
   "name": "@markia/desktop",
   "version": "0.1.0",
   "private": true,
+  "description": "Markia desktop application shell (Tauri v2 + Svelte 5 + Tailwind CSS v4).",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "scripts": {
     "dev": "vite",

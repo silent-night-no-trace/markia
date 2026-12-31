@@ -2,6 +2,8 @@
   "name": "@markia/editor",
   "version": "0.1.0",
   "private": true,
+  "description": "Markia CodeMirror 6 live-preview Markdown editor, formatter, autocomplete, and lazy Mermaid/MathML renderers.",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "./src/index.ts",
   "exports": {
