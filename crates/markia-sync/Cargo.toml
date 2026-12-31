@@ -1,0 +1,27 @@
+[package]
+name = "markia-sync"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+markia-core = { path = "../markia-core", default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+diffy.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+percent-encoding.workspace = true
+zeroize.workspace = true
+reqwest.workspace = true
+chacha20poly1305.workspace = true
+argon2.workspace = true
+zstd.workspace = true
+async-trait.workspace = true
+base64.workspace = true
+rand.workspace = true
+sha2.workspace = true
+hex.workspace = true
+uuid.workspace = true
