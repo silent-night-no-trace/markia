@@ -1,0 +1,31 @@
+[package]
+name = "markia-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "markia_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+markia-core = { path = "../../../crates/markia-core", features = ["fs-watcher"] }
+markia-sync = { path = "../../../crates/markia-sync" }
+markia-ai = { path = "../../../crates/markia-ai" }
+base64.workspace = true
+chrono.workspace = true
+sha2.workspace = true
+hex.workspace = true
+rand.workspace = true
+uuid.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+regex.workspace = true
+notify.workspace = true
+notify-debouncer-mini.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = ["tray-icon"] }
