@@ -125,8 +125,15 @@ jobs:
           projectPath: apps/desktop
           tagName: v__VERSION__
           releaseName: "Markia v__VERSION__"
-          releaseBody: "Local-First pure Markdown desktop note app (WebDAV / S3 / R2 / GitHub BYOS + E2EE)."
-          releaseDraft: true
+          releaseBody: |
+            ## Markia v__VERSION__
+
+            Lightweight, local-first pure Markdown notes & personal knowledge workspace (Tauri v2 + Rust + Svelte 5 + CodeMirror 6).
+
+            极轻、本地优先的纯 Markdown 桌面笔记与个人知识库，支持 WebDAV / S3 / R2 / GitHub BYOS 同步与端到端加密（E2EE）。
+
+            See full release notes and documentation in [README](https://github.com/silent-night-no-trace/markia#readme) / [简体中文说明](https://github.com/silent-night-no-trace/markia/blob/main/README.zh-CN.md).
+          releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
 
