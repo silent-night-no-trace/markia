@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Markia Web Clipper",
+  "version": "0.2.0",
+  "description": "一键将网页选中内容或正文剪藏为本地 Markia 纯文本 Markdown 笔记（127.0.0.1 本地直连，零云端中转）。",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "action": {
+    "default_title": "剪藏到 Markia",
+    "default_popup": "popup.html"
+  }
+}

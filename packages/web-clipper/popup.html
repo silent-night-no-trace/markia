@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Markia Web Clipper</title>
+    <style>
+      body {
+        width: 310px;
+        margin: 0;
+        padding: 12px;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+        font-size: 12.5px;
+        color: #0f172a;
+        background: #ffffff;
+      }
+      label {
+        display: block;
+        margin-top: 8px;
+        margin-bottom: 3px;
+        font-weight: 600;
+        color: #475569;
+      }
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+      button {
+        margin-top: 12px;
+        width: 100%;
+        padding: 8px 10px;
+        border: none;
+        border-radius: 7px;
+        background: #2563eb;
+        color: #ffffff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      #status {
+        margin-top: 8px;
+        font-size: 11.5px;
+        color: #64748b;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <strong>Markia 本地网页剪藏</strong>
+    <label for="title">笔记标题</label>
+    <input id="title" type="text" placeholder="自动读取网页标题" />
+
+    <label for="tags">标签（逗号分隔）</label>
+    <input id="tags" type="text" placeholder="web-clip, 阅读" />
+
+    <label for="port">本地桥接端口</label>
+    <input id="port" type="number" value="27123" />
+
+    <label for="token">Markia 剪藏鉴权 Token</label>
+    <input id="token" type="password" placeholder="在 Markia 设置中复制 mkclip_..." />
+
+    <button id="clipBtn" type="button">一键剪藏为 Markdown</button>
+    <div id="status">优先提取当前网页选中文本，未选中则提取正文。</div>
+    <script src="popup.js"></script>
+  </body>
+</html>

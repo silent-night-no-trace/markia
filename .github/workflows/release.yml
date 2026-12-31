@@ -1,0 +1,127 @@
+name: Markia Cross-Platform Release & Size Gate
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-core-and-frontend:
+    name: Pure-Rust & Svelte 5 Verification
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux Tauri system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libxdo-dev
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run CodeMirror 6 Editor & Formatter/Mermaid/MathML unit tests
+        run: node --test packages/editor/src/editor.test.ts
+
+      - name: Run Svelte 5 Runes & TypeScript strict check
+        run: pnpm --filter @markia/desktop check
+
+      - name: Build production frontend bundle for Tauri checks
+        run: pnpm --filter @markia/desktop build
+
+      - name: Run pure-Rust mobile-ready core check (no desktop features)
+        run: cargo test -p markia-core --no-default-features
+
+      - name: Run full Rust workspace test suite
+        run: cargo test --workspace
+
+  build-desktop-bundles:
+    needs: verify-core-and-frontend
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: --target aarch64-apple-darwin
+            label: macOS-arm64
+          - platform: macos-latest
+            args: --target x86_64-apple-darwin
+            label: macOS-x64
+          - platform: windows-latest
+            args: ""
+            label: Windows-x64
+          - platform: ubuntu-22.04
+            args: ""
+            label: Linux-x64
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libxdo-dev
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Tauri v2 Release Bundle
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/desktop
+          tagName: v__VERSION__
+          releaseName: "Markia v__VERSION__"
+          releaseBody: "Local-First pure Markdown desktop note app (WebDAV / S3 / R2 / GitHub BYOS + E2EE)."
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}
+
+      - name: Enforce < 15 MB Desktop Binary Size Redline (AGENTS.md §3)
+        shell: bash
+        run: |
+          MAX_BYTES=$((15 * 1024 * 1024))
+          BIN=$(find target -path "*/release/markia-desktop*" -type f ! -name "*.d" ! -name "*.pdb" | head -n 1)
+          if [ -n "$BIN" ]; then
+            SIZE=$(wc -c < "$BIN" | tr -d ' ')
+            echo "Measured release binary ($BIN): $SIZE bytes"
+            if [ "$SIZE" -gt "$MAX_BYTES" ]; then
+              echo "::error::Desktop binary ($SIZE bytes) exceeds AGENTS.md 15 MB redline!"
+              exit 1
+            fi
+          fi
