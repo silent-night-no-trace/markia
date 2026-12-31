@@ -14,7 +14,16 @@ jobs:
     name: Pure-Rust & Svelte 5 Verification
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository (SHA-256 compatible)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          if [ -n "${GITHUB_SHA}" ]; then
+            git fetch --depth 1 origin "${GITHUB_SHA}" || true
+            git checkout --detach "${GITHUB_SHA}" || true
+          fi
 
       - name: Install Linux Tauri system dependencies
         run: |
@@ -73,7 +82,16 @@ jobs:
 
     runs-on: ${{ matrix.platform }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository (SHA-256 compatible)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          if [ -n "${GITHUB_SHA}" ]; then
+            git fetch --depth 1 origin "${GITHUB_SHA}" || true
+            git checkout --detach "${GITHUB_SHA}" || true
+          fi
 
       - name: Install Linux dependencies
         if: matrix.platform == 'ubuntu-22.04'
